@@ -21,12 +21,14 @@ def get_logger(name="autotest"):
     console.setFormatter(logging.Formatter(_FORMAT))
 
     os.makedirs(settings.LOG_DIR, exist_ok=True)
-    file_handler = RotatingFileHandler(
+    file_handler = logging.handlers.TimedRotatingFileHandler(
         filename=os.path.join(settings.LOG_DIR, "api_test.log"),
-        maxBytes=5 * 1024 * 1024,
-        backupCount=3,
-        encoding="utf-8",
+        when="midnight",       # 日志归档时间
+        interval=1,            # 每天归档一次
+        backupCount=3,         # 保留3天日志
+        encoding="utf-8",      # 日志编码格式
     )
+
     file_handler.setLevel(logging.DEBUG)
     file_handler.setFormatter(logging.Formatter(_FORMAT))
 
