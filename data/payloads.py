@@ -1,8 +1,4 @@
 # -*- coding: utf-8 -*-
-"""测试数据生成。
-
-用户名随机化是必须的：user 表 username 有唯一索引，写死用户名第二次跑就会撞 400。
-"""
 import uuid
 
 from config.settings import settings

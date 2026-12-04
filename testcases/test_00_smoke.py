@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""基础可用性：服务活着、文档能开、四组路由都在。"""
+"""测试基础可用性，确保服务可用"""
 import allure
 import pytest
 

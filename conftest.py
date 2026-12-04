@@ -1,10 +1,5 @@
 # -*- coding: utf-8 -*-
 """pytest 全局配置与公共 fixture。
-
-三个设计原则：
-1. 每个用例用随机用户名注册全新用户，避免撞 user.username 唯一索引，也让用例之间互不影响。
-2. 需要登录的接口统一走 auth_api / user 两个 fixture 拿 token，不在用例里手写请求头。
-3. session 结束时用 pymysql 清掉本次创建的测试用户；没装 pymysql 就跳过清理，不影响执行。
 """
 import os
 import sys
